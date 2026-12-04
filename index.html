@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172b36"><meta name="description" content="Living Fractal — Sách sống Hình học Fractal trong thời đại AI">
+  <title>Living Fractal — Hình học Fractal trong thời đại AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#doc-sach" aria-label="Living Fractal trang chủ"><span class="brand-mark">F</span><span><b>LIVING FRACTAL</b><small>Hình học Fractal trong thời đại AI</small></span></a>
+    <nav><a href="#doc-sach" class="nav-link active" id="readerLink">Đọc sách</a><a href="#tac-gia" class="nav-link" id="authorLink">Bàn viết tác giả</a></nav>
+    <div class="top-actions"><button class="icon-btn" id="themeBtn" title="Đổi nền">◐</button><button class="primary-btn" id="continueBtn">Tiếp tục đọc <span>→</span></button></div>
+  </header>
+
+  <main id="readerView" class="view reader-view">
+    <section class="book-intro">
+      <div class="eyebrow"><span class="pulse"></span> MỘT CUỐN SÁCH ĐANG SỐNG VÀ PHÁT TRIỂN</div>
+      <h1>Khám phá <em>vẻ đẹp vô hạn</em><br>của Hình học Fractal.</h1>
+      <p class="intro-copy">Một hành trình từ những ý tưởng nền tảng đến các hướng nghiên cứu hiện đại, nơi toán học, nghệ thuật và trí tuệ nhân tạo gặp nhau.</p>
+      <div class="intro-meta"><span>Ấn bản số · Cập nhật liên tục</span><span class="dot">·</span><span id="publishedCount">1 bài viết</span></div>
+    </section>
+    <section class="reading-layout">
+      <aside class="toc-panel"><div class="panel-kicker">TRONG CUỐN SÁCH</div><h2>Mục lục</h2><label class="search-box"><span>⌕</span><input id="searchInput" placeholder="Tìm bài viết, chủ đề…"></label><div id="tocList" class="toc-list"></div><div class="toc-note">Cuốn sách được bổ sung thường xuyên. Hãy quay lại để khám phá những bài viết mới.</div></aside>
+      <section class="book-stage" aria-label="Trình đọc sách">
+        <div class="reader-toolbar"><span class="reading-label"><i></i> ĐANG ĐỌC</span><div class="reader-tools"><button id="fontDown" title="Giảm cỡ chữ">A−</button><button id="fontUp" title="Tăng cỡ chữ">A+</button><button id="soundToggle" title="Bật/tắt âm thanh lật trang" class="sound-on">♫ <span>Âm thanh</span></button></div></div>
+        <div class="book-shell"><div class="book-spine"></div><article id="bookPage" class="book-page"><div class="page-inner" id="pageInner"></div></article><div class="page-shadow"></div></div>
+        <div class="page-controls"><button id="prevBtn" class="page-arrow" aria-label="Trang trước">←</button><div class="page-indicator"><span id="pageNumber">01</span><span class="page-line"><i id="pageProgress"></i></span><span id="pageTotal">01</span></div><button id="nextBtn" class="page-arrow" aria-label="Trang sau">→</button></div>
+        <div class="reader-hint">Dùng phím ← → hoặc nút điều hướng để lật trang</div>
+      </section>
+    </section>
+    <footer class="reader-footer"><span> LIVING FRACTAL <span class="muted">· Tri thức không ngừng mở rộng</span></span><a href="#tac-gia">Bạn là tác giả? Mở bàn viết ↗</a></footer>
+  </main>
+
+  <main id="authorView" class="view author-view" hidden>
+    <section class="author-heading"><div><div class="eyebrow">KHÔNG GIAN SÁNG TÁC</div><h1>Bàn viết của <em>tác giả.</em></h1><p>Thêm một ý tưởng hôm nay, làm phong phú cuốn sách ngày mai.</p></div><div class="author-actions"><button id="exportBtn" class="secondary-btn">↓ Xuất bản sao lưu</button><label class="secondary-btn import-label">↑ Nhập dữ liệu<input id="importInput" type="file" accept="application/json"></label></div></section>
+    <div class="author-grid">
+      <aside class="author-sidebar"><div class="sidebar-title">NỘI DUNG SÁCH <button id="newArticleBtn" class="plus-btn">＋</button></div><div id="authorArticleList" class="author-article-list"></div><div class="sidebar-foot">Bản nháp được lưu tự động trên trình duyệt này.</div></aside>
+      <section class="editor-panel"><div class="editor-top"><div><span class="status-dot"></span><span id="saveStatus">Đã lưu trên thiết bị</span></div><div class="editor-top-actions"><button id="deleteArticleBtn" class="text-btn danger">Xóa bài</button><button id="publishBtn" class="primary-btn">Xuất bản bài viết ↗</button></div></div>
+        <div class="editor-form"><label class="field-label">TIÊU ĐỀ BÀI VIẾT<input id="articleTitle" class="title-input" placeholder="Ví dụ: Fractal — Hình học của tự nhiên"></label><div class="field-row"><label class="field-label">CHƯƠNG / CHỦ ĐỀ<input id="articleCategory" placeholder="Chương mở đầu"></label><label class="field-label">TRẠNG THÁI<select id="articleStatus"><option value="draft">Bản nháp</option><option value="published">Đã xuất bản</option></select></label></div>
+        <label class="field-label">NỘI DUNG BÀI VIẾT <span class="field-help">Có thể viết văn bản, tiêu đề, danh sách và công thức LaTeX.</span><textarea id="articleContent" rows="13" placeholder="Bắt đầu viết nội dung…"></textarea></label>
+        <div class="media-fields"><div class="media-heading">TƯ LIỆU ĐA PHƯƠNG TIỆN <span>Không bắt buộc</span></div><label class="field-label">Đường dẫn âm thanh MP3 / audio URL<input id="articleAudio" placeholder="https://.../audio.mp3"></label><label class="field-label">Đường dẫn video YouTube<input id="articleVideo" placeholder="https://www.youtube.com/watch?v=..."></label><label class="field-label">Câu hỏi / gợi mở tư duy<textarea id="articleQuestion" rows="3" placeholder="Ví dụ: Vì sao một hình có thể chứa những bản sao thu nhỏ của chính nó?"></textarea></label></div>
+        <div class="editor-bottom"><span>Gợi ý: Chỉ xuất bản khi nội dung đã sẵn sàng cho độc giả.</span><button id="previewBtn" class="secondary-btn">Xem trong sách →</button></div>
+      </div></section>
+    </div>
+    <section class="author-profile"><div><div class="eyebrow">TRANG RIÊNG CỦA TÁC GIẢ</div><h2>Giới thiệu người viết</h2><p>Thông tin này sẽ hiển thị tại phần cuối cuốn sách.</p></div><div class="profile-fields"><input id="authorName" placeholder="Tên tác giả"><textarea id="authorBio" rows="3" placeholder="Đôi nét về tác giả, chuyên môn, định hướng cuốn sách…"></textarea><button id="saveProfileBtn" class="secondary-btn">Lưu hồ sơ tác giả</button></div></section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
